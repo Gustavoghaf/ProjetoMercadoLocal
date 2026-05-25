@@ -1,0 +1,14 @@
+{
+  "name": "sistema-pdv-mercado-local",
+  "version": "2.0.0",
+  "description": "Sistema PDV Mercado Local com front-end, API Express e banco SQLite.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "db:reset": "node backend/reset-db.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}

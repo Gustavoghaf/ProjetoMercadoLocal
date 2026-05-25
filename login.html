@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sistema PDV Mercado Local</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body" data-page="login">
+  <div class="auth-shell">
+    <section class="auth-panel auth-panel-brand">
+      <div class="brand-badge">Mercado Local</div>
+      <h1>Sistema PDV Mercado Local</h1>
+      <p>Ambiente interno para operadores de caixa, administração e controle operacional.</p>
+      <ul class="auth-highlights">
+        <li>Caixa PDV com finalização rápida</li>
+        <li>Produtos, estoque e relatórios integrados</li>
+        <li>Histórico de vendas e gestão de funcionários</li>
+      </ul>
+    </section>
+    <section class="auth-panel auth-panel-form">
+      <div class="logo-card">
+        <div class="brand-mark">ML</div>
+        <div>
+          <strong>Mercado Local</strong>
+          <span>Acesso do colaborador</span>
+        </div>
+      </div>
+      <form id="loginForm" class="form-grid">
+        <div class="field">
+          <label for="loginEmail">Usuário ou e-mail</label>
+          <input id="loginEmail" name="loginEmail" type="text" placeholder="admin@mercadolocal.com" required>
+        </div>
+        <div class="field">
+          <label for="loginSenha">Senha</label>
+          <input id="loginSenha" name="loginSenha" type="password" placeholder="Digite sua senha" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar no sistema</button>
+      </form>
+      <div class="login-hint">
+        <span>Credencial inicial:</span>
+        <strong>admin@mercadolocal.com / 123456</strong>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader-card">
+      <div class="loader-spinner"></div>
+      <p>Validando acesso...</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

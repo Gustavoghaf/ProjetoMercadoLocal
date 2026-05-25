@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caixa PDV | Sistema PDV Mercado Local</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="caixa">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">ML</div>
+        <div>
+          <strong>Mercado Local</strong>
+          <span>Operação interna</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="menu.html">Menu Principal</a>
+        <a class="nav-link active" href="caixa.html">Caixa PDV</a>
+        <a class="nav-link" href="produtos.html">Produtos</a>
+        <a class="nav-link" href="vendas.html">Histórico de Vendas</a>
+        <a class="nav-link" href="relatorios.html">Relatórios</a>
+        <a class="nav-link" href="usuarios.html">Funcionários</a>
+        <a class="nav-link" href="configuracoes.html">Configurações</a>
+      </nav>
+      <button class="btn btn-outline btn-block" data-logout>Sair</button>
+    </aside>
+
+    <main class="content content-pdv">
+      <header class="module-header">
+        <div>
+          <div class="eyebrow">Frente de caixa</div>
+          <h1>Caixa PDV</h1>
+          <p class="muted">Atendimento rápido com controle de itens, pagamento e comprovante.</p>
+        </div>
+        <div class="module-chip-group">
+          <span class="pill pill-success">Operador: <strong id="pdvOperadorNome">-</strong></span>
+          <span class="pill">Data: <strong id="pdvDataAtual">-</strong></span>
+        </div>
+      </header>
+
+      <section class="pdv-layout">
+        <div class="pdv-left">
+          <article class="panel panel-pdv-search">
+            <div class="panel-header">
+              <h2>Leitura e busca de produtos</h2>
+              <span class="status-indicator">PDV online</span>
+            </div>
+            <div class="pdv-search-grid">
+              <div class="field">
+                <label for="pdvBusca">Pesquisar produto</label>
+                <input id="pdvBusca" type="text" placeholder="Digite nome ou código de barras">
+              </div>
+              <div class="field">
+                <label for="pdvCodigo">Simular código de barras</label>
+                <input id="pdvCodigo" type="text" placeholder="Ex.: 7891000100103">
+              </div>
+              <button id="pdvAdicionarCodigo" class="btn btn-primary">Adicionar por código</button>
+            </div>
+            <div id="pdvSugestoes" class="product-suggestions"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Itens da compra</h2>
+              <span class="badge-soft" id="pdvTotalItensBadge">0 itens</span>
+            </div>
+            <div id="pdvCarrinho" class="cart-list empty-state-inline">
+              <p>Nenhum produto adicionado ao carrinho.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pdv-right">
+          <article class="panel panel-pdv-summary">
+            <div class="summary-display">
+              <div>
+                <span>Subtotal</span>
+                <strong id="pdvSubtotal">R$ 0,00</strong>
+              </div>
+              <div>
+                <span>Total</span>
+                <strong class="total-highlight" id="pdvTotal">R$ 0,00</strong>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pdvDesconto">Desconto (R$)</label>
+              <input id="pdvDesconto" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="field">
+              <label for="pdvPagamento">Forma de pagamento</label>
+              <select id="pdvPagamento">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão</option>
+                <option value="Pix">Pix</option>
+              </select>
+            </div>
+            <div class="field" id="pdvValorRecebidoWrapper">
+              <label for="pdvValorRecebido">Valor recebido</label>
+              <input id="pdvValorRecebido" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="summary-troco">
+              <span>Troco</span>
+              <strong id="pdvTroco">R$ 0,00</strong>
+            </div>
+            <div class="action-stack">
+              <button id="pdvFinalizar" class="btn btn-primary btn-block">Finalizar venda</button>
+              <button id="pdvCancelar" class="btn btn-danger btn-block">Cancelar venda</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Alertas operacionais</h2>
+            </div>
+            <div id="pdvAlertas" class="mini-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader-card">
+      <div class="loader-spinner"></div>
+      <p>Processando operação...</p>
+    </div>
+  </div>
+  <div id="modalContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/caixa.js"></script>
+</body>
+</html>

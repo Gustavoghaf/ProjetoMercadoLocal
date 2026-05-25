@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios | Sistema PDV Mercado Local</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="relatorios">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">ML</div>
+        <div>
+          <strong>Mercado Local</strong>
+          <span>Análises e indicadores</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="menu.html">Menu Principal</a>
+        <a class="nav-link" href="caixa.html">Caixa PDV</a>
+        <a class="nav-link" href="produtos.html">Produtos</a>
+        <a class="nav-link" href="vendas.html">Histórico de Vendas</a>
+        <a class="nav-link active" href="relatorios.html">Relatórios</a>
+        <a class="nav-link" href="usuarios.html">Funcionários</a>
+        <a class="nav-link" href="configuracoes.html">Configurações</a>
+      </nav>
+      <button class="btn btn-outline btn-block" data-logout>Sair</button>
+    </aside>
+
+    <main class="content">
+      <header class="module-header">
+        <div>
+          <div class="eyebrow">Módulo analítico</div>
+          <h1>Relatórios</h1>
+          <p class="muted">Indicadores de vendas, estoque e desempenho do mercado.</p>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Total vendido no dia</span>
+          <strong id="relTotalDia">R$ 0,00</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total vendido no mês</span>
+          <strong id="relTotalMes">R$ 0,00</strong>
+        </article>
+        <article class="stat-card">
+          <span>Quantidade de vendas</span>
+          <strong id="relQtdVendas">0</strong>
+        </article>
+        <article class="stat-card stat-card-alert">
+          <span>Produtos com estoque baixo</span>
+          <strong id="relEstoqueBaixo">0</strong>
+        </article>
+      </section>
+
+      <section class="report-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Produtos mais vendidos</h2>
+          </div>
+          <div id="graficoMaisVendidos" class="bar-chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Estoque baixo</h2>
+          </div>
+          <div id="relatorioEstoqueBaixo" class="mini-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Solicitacoes de reposicao</h2>
+          </div>
+          <div id="relatorioReposicoes" class="mini-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/relatorios.js"></script>
+</body>
+</html>

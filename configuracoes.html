@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações | Sistema PDV Mercado Local</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="configuracoes">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">ML</div>
+        <div>
+          <strong>Mercado Local</strong>
+          <span>Preferências do sistema</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="menu.html">Menu Principal</a>
+        <a class="nav-link" href="caixa.html">Caixa PDV</a>
+        <a class="nav-link" href="produtos.html">Produtos</a>
+        <a class="nav-link" href="vendas.html">Histórico de Vendas</a>
+        <a class="nav-link" href="relatorios.html">Relatórios</a>
+        <a class="nav-link" href="usuarios.html">Funcionários</a>
+        <a class="nav-link active" href="configuracoes.html">Configurações</a>
+      </nav>
+      <button class="btn btn-outline btn-block" data-logout>Sair</button>
+    </aside>
+
+    <main class="content">
+      <header class="module-header">
+        <div>
+          <div class="eyebrow">Preferências operacionais</div>
+          <h1>Configurações</h1>
+          <p class="muted">Ajustes simples para identificação do mercado e preferências visuais.</p>
+        </div>
+      </header>
+
+      <section class="settings-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Dados do mercado</h2>
+          </div>
+          <form id="configForm" class="form-grid">
+            <div class="field">
+              <label for="configMercadoNome">Nome do mercado</label>
+              <input id="configMercadoNome" name="mercadoNome" type="text">
+            </div>
+            <div class="field">
+              <label for="configSlogan">Slogan</label>
+              <input id="configSlogan" name="slogan" type="text">
+            </div>
+            <div class="field">
+              <label for="configTema">Tema visual</label>
+              <select id="configTema" name="tema">
+                <option value="administrativo">Administrativo padrão</option>
+                <option value="alto-contraste">Alto contraste</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="configCaixaPadrao">Caixa padrão</label>
+              <input id="configCaixaPadrao" name="caixaPadrao" type="text" placeholder="Caixa 01">
+            </div>
+            <div class="field field-full action-row">
+              <button type="submit" class="btn btn-primary">Salvar preferências</button>
+            </div>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Atalhos administrativos</h2>
+          </div>
+          <div class="mini-list">
+            <div class="mini-list-item">
+              <strong>Repor estoque crítico</strong>
+              <span>Consulte o módulo de relatórios para identificar itens abaixo do limite.</span>
+            </div>
+            <div class="mini-list-item">
+              <strong>Registrar novo operador</strong>
+              <span>Utilize a tela de funcionários para novos acessos internos.</span>
+            </div>
+            <div class="mini-list-item">
+              <strong>Conferir movimento do dia</strong>
+              <span>O resumo de fechamento fica no módulo de relatórios.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

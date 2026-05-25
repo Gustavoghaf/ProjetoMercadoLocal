@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Principal | Sistema PDV Mercado Local</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="menu">
+  <header class="topbar topbar-simple">
+    <div>
+      <div class="eyebrow">Sistema interno</div>
+      <h1>Menu Principal</h1>
+      <p class="muted">Selecione o módulo operacional do mercado.</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="user-chip">
+        <span class="user-chip-icon">◉</span>
+        <div>
+          <strong id="currentUserName">Operador</strong>
+          <span id="currentUserRole">Acesso interno</span>
+        </div>
+      </div>
+      <button class="btn btn-outline" data-logout>Sair do sistema</button>
+    </div>
+  </header>
+
+  <main class="menu-main">
+    <section class="menu-hero">
+      <div>
+        <span class="hero-tag">Mercado Local</span>
+        <h2>Operação pronta para caixa, controle e gestão</h2>
+        <p>Ambiente pensado para rotinas reais de supermercado, com acesso rápido aos módulos mais usados.</p>
+      </div>
+      <div class="hero-status-grid">
+        <article class="hero-status-card">
+          <span>Produtos ativos</span>
+          <strong id="menuTotalProdutos">0</strong>
+        </article>
+        <article class="hero-status-card">
+          <span>Vendas registradas</span>
+          <strong id="menuTotalVendas">0</strong>
+        </article>
+        <article class="hero-status-card">
+          <span>Estoque baixo</span>
+          <strong id="menuEstoqueBaixo">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-grid">
+      <a class="menu-card menu-card-featured" href="caixa.html">
+        <span class="menu-icon">🛒</span>
+        <h3>Abrir Caixa PDV</h3>
+        <p>Iniciar atendimento, registrar itens e finalizar vendas.</p>
+      </a>
+      <a class="menu-card" href="produtos.html">
+        <span class="menu-icon">📦</span>
+        <h3>Produtos</h3>
+        <p>Consultar, cadastrar e atualizar produtos do mercado.</p>
+      </a>
+      <a class="menu-card" href="vendas.html">
+        <span class="menu-icon">🧾</span>
+        <h3>Histórico de Vendas</h3>
+        <p>Visualizar movimentação e detalhes de cada venda.</p>
+      </a>
+      <a class="menu-card" href="relatorios.html">
+        <span class="menu-icon">📊</span>
+        <h3>Relatórios</h3>
+        <p>Análises diárias, mensais e situação operacional.</p>
+      </a>
+      <a class="menu-card" href="usuarios.html">
+        <span class="menu-icon">👥</span>
+        <h3>Funcionários</h3>
+        <p>Cadastrar operadores e administrar acessos internos.</p>
+      </a>
+      <a class="menu-card" href="configuracoes.html">
+        <span class="menu-icon">⚙</span>
+        <h3>Configurações</h3>
+        <p>Preferências do mercado, tema e atalhos administrativos.</p>
+      </a>
+      <button class="menu-card menu-card-exit" type="button" data-logout>
+        <span class="menu-icon">⏻</span>
+        <h3>Sair do Sistema</h3>
+        <p>Encerrar a sessão atual com segurança.</p>
+      </button>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader-card">
+      <div class="loader-spinner"></div>
+      <p>Carregando ambiente...</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
